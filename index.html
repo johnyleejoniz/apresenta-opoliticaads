@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Apresentação: Tráfego Pago Político 2026</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        /* --- ESTILO DO PLAYER --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #presentation-stage {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            background-color: #0f172a;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            animation: fadeEffect 0.5s;
+        }
+
+        .slide.active { display: block; }
+
+        @keyframes fadeEffect {
+            from {opacity: 0.8;} 
+            to {opacity: 1;}
+        }
+
+        /* Botões de Navegação */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 50%;
+            transition: 0.3s;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .nav-btn:hover { background-color: rgba(255, 255, 255, 0.3); }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* --- ESTILOS GERAIS DOS SLIDES --- */
+        .accent-circle { position: absolute; border-radius: 50%; }
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background-color: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        .chart-container { position: relative; width: 100%; height: 100%; }
+        .accent-bar {
+            width: 4px; height: 100%; position: absolute; left: 0; top: 0;
+            border-top-left-radius: 12px; border-bottom-left-radius: 12px;
+        }
+        .accent-top { height: 6px; width: 100%; position: absolute; top: 0; left: 0; }
+        .profile-img-container {
+            width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
+            border: 3px solid rgba(255,255,255,0.1); margin-bottom: 15px; position: relative;
+            background-color: #1e293b; display: flex; justify-content: center; align-items: center;
+        }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Slide 6 Specifics */
+        .glass-card-dark {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+        .step-circle {
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; position: relative; z-index: 10;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .radar-circle {
+            position: absolute; border-radius: 50%; border: 1px solid rgba(59, 130, 246, 0.3);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .map-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Slide 7 Specifics */
+        .glass-card-alert {
+            background-color: rgba(127, 29, 29, 0.3);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+        }
+        .timeline-container { position: relative; padding-left: 2rem; }
+        .timeline-line {
+            position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px;
+            background-color: rgba(255, 255, 255, 0.1); border-radius: 2px;
+        }
+        .timeline-item { position: relative; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .timeline-dot {
+            position: absolute; left: -2.4rem; top: 0; width: 20px; height: 20px;
+            border-radius: 50%; border: 3px solid #0f172a; z-index: 10;
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="nav-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="nav-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+
+    <div id="presentation-stage">
+
+        <div class="slide active fade">
+            <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute inset-0 bg-grid opacity-20"></div>
+                <div class="accent-circle bg-blue-800 opacity-20 w-[800px] h-[800px] -top-20 -right-20"></div>
+                <div class="accent-circle bg-blue-900 opacity-40 w-[600px] h-[600px] bottom-0 left-[-100px]"></div>
+
+                <div class="flex flex-1 z-10">
+                    <div class="w-7/12 flex flex-col justify-center px-16 relative">
+                        <div class="mb-8 flex items-center">
+                            <div class="bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase shadow-lg flex items-center gap-2">
+                                <i class="fas fa-chart-line"></i><span>Eleições 2026</span>
+                            </div>
+                            <div class="h-px bg-gray-600 flex-1 ml-4 opacity-50"></div>
+                        </div>
+                        <div class="mb-6">
+                            <p class="text-gray-400 text-2xl font-light mb-2 tracking-wide">Estratégia & Inteligência Digital</p>
+                            <h1 class="text-7xl font-extrabold leading-tight text-white mb-2">TRÁFEGO <span class="text-blue-400">PAGO</span></h1>
+                            <h2 class="text-5xl font-bold text-white">POLÍTICO</h2>
+                        </div>
+                        <div class="mb-10 border-l-4 border-orange-500 pl-6">
+                            <p class="text-xl text-gray-300 font-light leading-relaxed">
+                                O guia definitivo para pré-campanha e campanha de <strong class="text-white">Deputados</strong>. 
+                                Maximize alcance, segmente eleitores e converta engajamento em votos.
+                            </p>
+                        </div>
+                        <div class="flex gap-4 mb-12">
+                            <div class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded border border-gray-700">
+                                <i class="fas fa-bullseye text-orange-500"></i><span class="text-sm font-semibold">Segmentação Precisa</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded border border-gray-700">
+                                <i class="fas fa-map-marker-alt text-blue-400"></i><span class="text-sm font-semibold">Geolocalização</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-800 px-4 py-2 rounded border border-gray-700">
+                                <i class="fas fa-rocket text-green-400"></i><span class="text-sm font-semibold">Maximização de Votos</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto mb-12">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-orange-500 rounded flex items-center justify-center text-white text-xl font-bold shadow-lg">
+                                    <i class="fas fa-paper-plane"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-0">Desenvolvido por</p>
+                                    <p class="text-2xl font-bold tracking-tight">ANUNCIA <span class="text-orange-500">AI</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-5/12 relative bg-gray-900 bg-opacity-30 border-l border-gray-800 backdrop-blur-sm flex flex-col justify-center items-center">
+                        <div class="relative w-96 h-96">
+                            <div class="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl border-4 border-gray-700">
+                                <img alt="Data Analytics Dashboard" class="w-full h-full object-cover opacity-80 filter brightness-75" src="https://page.gensparksite.com/slides_images/bb3411c922f71bf4649978c001d59453.webp"/>
+                            </div>
+                            <div class="absolute -top-10 -left-10 bg-white text-gray-800 p-4 rounded-lg shadow-xl w-48 border-l-4 border-blue-600">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-user-plus text-blue-600"></i><span class="text-xs font-bold uppercase text-gray-500">Novos Seguidores</span>
+                                </div>
+                                <p class="text-2xl font-bold">+15.4k</p>
+                                <p class="text-xs text-green-600 font-semibold flex items-center mt-1"><i class="fas fa-arrow-up mr-1"></i> 12.5% este mês</p>
+                            </div>
+                            <div class="absolute -bottom-8 -right-8 bg-white text-gray-800 p-4 rounded-lg shadow-xl w-52 border-l-4 border-orange-500">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i class="fas fa-check-circle text-orange-500"></i><span class="text-xs font-bold uppercase text-gray-500">Intenção de Voto</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                                    <div class="bg-orange-500 h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2 text-right">Crescimento contínuo</p>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center shadow-2xl border-4 border-white">
+                                    <i class="fas fa-play text-white text-2xl ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-12 text-center w-full px-8">
+                            <p class="text-sm text-gray-400 font-roboto"><i class="fas fa-lock mr-2"></i>Estratégias em conformidade com o TSE e LGPD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+            <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-900 opacity-10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-orange-900 opacity-10 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+                <div class="flex flex-1 z-10 p-12 gap-10">
+                    <div class="w-[35%] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Cenário 2026</span>
+                                <div class="h-px bg-gray-700 flex-1"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight mb-4"><span class="text-white">DADOS</span> <span class="text-blue-400">ESSENCIAIS</span></h1>
+                            <p class="text-gray-400 text-sm font-roboto leading-relaxed mb-8">
+                                O cenário digital para 2026 exige profissionalismo. O consumo de mídia mudou drasticamente e os custos publicitários estão em ascensão.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <div class="glass-card p-5 relative overflow-hidden group">
+                                <div class="accent-bar bg-red-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Custo de Mídia (Meta Ads)</p>
+                                        <p class="text-3xl font-bold text-white mt-1">+12,5%</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center"><i class="fas fa-arrow-trend-up text-red-500"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">Impacto direto de novas tributações e inflação de mídia nas plataformas Meta em 2025-26.</p>
+                            </div>
+                            <div class="glass-card p-5 relative overflow-hidden">
+                                <div class="accent-bar bg-blue-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Consumo de Vídeo</p>
+                                        <p class="text-3xl font-bold text-white mt-1">82%</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><i class="fas fa-play text-blue-400"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">Do tráfego móvel é dedicado a vídeos curtos (Reels/TikTok), o formato de maior retenção.</p>
+                            </div>
+                            <div class="glass-card p-5 relative overflow-hidden">
+                                <div class="accent-bar bg-green-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Domicílios Conectados</p>
+                                        <p class="text-3xl font-bold text-white mt-1">74,9 Mi</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fas fa-wifi text-green-400"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">O digital supera a TV aberta em tempo de atenção em lares com alta renda (IBGE/Kantar).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-[65%] flex flex-col gap-6">
+                        <div class="glass-card p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fas fa-chart-bar text-orange-500"></i> Engajamento por Formato (2025)
+                                </h3>
+                                <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Taxa Média (%)</span>
+                            </div>
+                            <div class="chart-container flex-1">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 h-[45%] flex flex-col">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fas fa-chart-line text-blue-400"></i> Evolução do Custo por Mil (CPM) Político
+                                </h3>
+                                <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Projeção Jan-Out 2026</span>
+                            </div>
+                            <div class="chart-container flex-1">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 right-12 flex items-center gap-2 opacity-50">
+                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">ANUNCIA AI • Inteligência Eleitoral</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+             <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute top-[-100px] right-[-100px] w-[600px] h-[600px] bg-blue-900 opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-[-50px] left-[-50px] w-[400px] h-[400px] bg-orange-900 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+                <div class="flex flex-1 z-10 p-12 gap-12">
+                    <div class="w-[30%] flex flex-col justify-center">
+                        <div class="mb-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Gestão Profissional</span>
+                                <div class="h-px bg-gray-600 flex-1 opacity-50"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight mb-4"><span class="text-white">POR QUE</span><br/><span class="text-orange-500">CONTRATAR?</span></h1>
+                            <div class="w-16 h-1 bg-blue-500 mb-6 rounded-full"></div>
+                            <p class="text-gray-300 font-roboto leading-relaxed text-lg mb-8">
+                                Em 2026, o amadorismo será o maior risco jurídico e financeiro da sua campanha. A gestão especializada garante não apenas alcance, mas segurança e inteligência.
+                            </p>
+                        </div>
+                        <div class="mt-auto bg-gray-800 bg-opacity-40 p-4 rounded-xl border border-gray-700 flex items-center gap-4">
+                            <div class="text-3xl text-green-400"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <p class="text-white font-bold text-sm">Segurança Jurídica</p>
+                                <p class="text-gray-400 text-xs">Proteção total para o mandato.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[70%] flex flex-col justify-center">
+                        <div class="grid grid-cols-3 gap-5">
+                            <div class="glass-panel p-6 relative group overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                                <div class="w-12 h-12 bg-blue-500 bg-opacity-20 rounded-lg flex items-center justify-center mb-4 text-blue-400 text-xl"><i class="fas fa-scale-balanced"></i></div>
+                                <h3 class="text-white font-bold text-lg mb-2">Conformidade & LGPD</h3>
+                                <p class="text-gray-400 text-sm font-roboto leading-snug">
+                                    Rigorosa verificação de anunciante político, rotulagem correta de anúncios e respeito à Lei Geral de Proteção de Dados para evitar multas.
+                                </p>
+                            </div>
+                            <div class="glass-panel p-6 relative group overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                                <div class="w-12 h-12 bg-green-500 bg-opacity-20 rounded-lg flex items-center justify-center mb-4 text-green-400 text-xl"><i class="fas fa-chart-pie"></i></div>
+                                <h3 class="text-white font-bold text-lg mb-2">Eficiência Financeira</h3>
+                                <p class="text-gray-400 text-sm font-roboto leading-snug">
+                                    Otimização de CPC e CPM em tempo real. Não desperdiçamos verba com públicos desqualificados ou criativos de baixo desempenho.
+                                </p>
+                            </div>
+                            <div class="glass-panel p-6 relative group overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+                                <div class="w-12 h-12 bg-red-500 bg-opacity-20 rounded-lg flex items-center justify-center mb-4 text-red-400 text-xl"><i class="fas fa-user-shield"></i></div>
+                                <h3 class="text-white font-bold text-lg mb-2">Segurança de Marca</h3>
+                                <p class="text-gray-400 text-sm font-roboto leading-snug">
+                                    Listas de bloqueio para impedir que sua imagem apareça em sites nocivos, polêmicos ou associados a Fake News.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-5 mt-5 px-16">
+                            <div class="glass-panel p-6 relative group overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500"></div>
+                                <div class="w-12 h-12 bg-cyan-500 bg-opacity-20 rounded-lg flex items-center justify-center mb-4 text-cyan-400 text-xl"><i class="fas fa-file-invoice-dollar"></i></div>
+                                <h3 class="text-white font-bold text-lg mb-2">Transparência Total</h3>
+                                <p class="text-gray-400 text-sm font-roboto leading-snug">
+                                    Relatórios detalhados para prestação de contas eleitoral, facilitando o trabalho jurídico e contábil da campanha.
+                                </p>
+                            </div>
+                            <div class="glass-panel p-6 relative group overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
+                                <div class="w-12 h-12 bg-purple-500 bg-opacity-20 rounded-lg flex items-center justify-center mb-4 text-purple-400 text-xl"><i class="fas fa-bullseye"></i></div>
+                                <h3 class="text-white font-bold text-lg mb-2">Hipersegmentação</h3>
+                                <p class="text-gray-400 text-sm font-roboto leading-snug">
+                                    Criação de públicos personalizados por geolocalização e interesses, entregando a mensagem certa para o eleitor certo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 left-12 opacity-40">
+                    <p class="text-xs text-gray-400 font-roboto">© 2026 ANUNCIA AI - Metodologia de Gestão de Tráfego Político</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+            <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-green-900 opacity-10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900 opacity-10 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+                <div class="flex flex-1 z-10 p-12 gap-10">
+                    <div class="w-[35%] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Conversão Real</span>
+                                <div class="h-px bg-gray-700 flex-1"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight mb-4"><span class="text-white">IMPACTO EM</span> <span class="text-green-400">VOTOS</span></h1>
+                            <p class="text-gray-400 text-sm font-roboto leading-relaxed mb-8">
+                                Seguidores qualificados são votos em potencial. A correlação entre engajamento digital consistente e desempenho nas urnas atingiu níveis históricos de precisão.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <div class="glass-card p-5 relative overflow-hidden group">
+                                <div class="accent-bar bg-green-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Precisão Preditiva</p>
+                                        <p class="text-3xl font-bold text-white mt-1">92,7%</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center"><i class="fas fa-bullseye text-green-500"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">As redes sociais antecipam resultados eleitorais com alta fidelidade (Fonte: PUC-Rio).</p>
+                            </div>
+                            <div class="glass-card p-5 relative overflow-hidden">
+                                <div class="accent-bar bg-blue-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Recall de Marca</p>
+                                        <p class="text-3xl font-bold text-white mt-1">+40%</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center"><i class="fas fa-user-check text-blue-400"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">Aumento no reconhecimento do nome na pré-campanha com tráfego pago ativo.</p>
+                            </div>
+                            <div class="glass-card p-5 relative overflow-hidden">
+                                <div class="accent-bar bg-orange-500"></div>
+                                <div class="flex justify-between items-start mb-2 pl-3">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase font-bold tracking-wider">Crescimento Mensal</p>
+                                        <p class="text-3xl font-bold text-white mt-1">15k-50k</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center"><i class="fas fa-users text-orange-400"></i></div>
+                                </div>
+                                <p class="text-xs text-gray-400 pl-3 font-roboto">Média de novos seguidores reais em campanhas de deputado federal bem geridas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-[65%] flex flex-col gap-6">
+                        <div class="glass-card p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fas fa-chart-line text-green-400"></i> Crescimento de Base x Intenção de Voto
+                                </h3>
+                                <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Tendência Campanha (10 Meses)</span>
+                            </div>
+                            <div class="chart-container flex-1">
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 h-[45%] flex flex-col">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fas fa-chart-pie text-blue-400"></i> Distribuição de Audiência Qualificada
+                                </h3>
+                                <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">Canais de Conversão</span>
+                            </div>
+                            <div class="chart-container flex-1 relative flex justify-center items-center">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 right-12 flex items-center gap-2 opacity-50">
+                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">ANUNCIA AI • Inteligência Eleitoral</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+            <div class="w-full h-full flex flex-col relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute -top-20 -right-20 w-[500px] h-[500px] bg-blue-900 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-40 -left-20 w-[300px] h-[300px] bg-purple-900 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-1/3 w-[600px] h-[300px] bg-orange-900 opacity-05 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+                <div class="flex flex-1 flex-col z-10 p-10 h-full">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md"><i class="fas fa-star mr-1"></i> Resultados Reais</span>
+                                <div class="h-px bg-gray-700 w-24"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight text-white">CASES DE <span class="text-purple-400">SUCESSO</span></h1>
+                            <p class="text-gray-400 font-roboto mt-2 max-w-2xl">
+                                Estratégias digitais que transformaram engajamento em mandatos. Veja como a gestão de tráfego foi decisiva para resultados históricos.
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-white mb-1">+960k</div>
+                            <p class="text-xs text-gray-400 uppercase tracking-widest">Votos Totais nos Cases</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-6 flex-1">
+                        <div class="glass-card p-6 flex flex-col items-center text-center">
+                            <div class="accent-top bg-purple-500"></div>
+                            <div class="profile-img-container border-purple-500/30">
+                                <img alt="Tabata Amaral" class="profile-img" src="https://page.gensparksite.com/slides_images/76b3a6ecd88bc3b664d7b7e47fea33e2.webp" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/user.svg'; this.style.padding='15px'; this.style.filter='invert(1)'"/>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Tabata Amaral</h3>
+                            <p class="text-xs text-purple-300 font-bold uppercase mb-4 tracking-wider">Deputada Federal</p>
+                            <div class="mb-4">
+                                <p class="text-3xl font-extrabold text-white">264.450</p>
+                                <p class="text-xs text-gray-400">Votos Conquistados</p>
+                            </div>
+                            <div class="w-full space-y-2 mb-4">
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-mobile-alt text-purple-400 mr-1"></i> Foco Mobile First</div>
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-graduation-cap text-purple-400 mr-1"></i> Pauta Educação</div>
+                            </div>
+                            <p class="text-xs text-gray-400 font-roboto leading-snug mt-auto border-t border-gray-700 pt-3 w-full">"Uso massivo de redes para engajar juventude e renovação política."</p>
+                        </div>
+
+                        <div class="glass-card p-6 flex flex-col items-center text-center">
+                            <div class="accent-top bg-blue-500"></div>
+                            <div class="profile-img-container border-blue-500/30">
+                                <img alt="Deltan Dallagnol" class="profile-img" src="https://page.gensparksite.com/slides_images/657063240720508f19cf6464d64f53b2.webp" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/user.svg'; this.style.padding='15px'; this.style.filter='invert(1)'"/>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Deltan Dallagnol</h3>
+                            <p class="text-xs text-blue-300 font-bold uppercase mb-4 tracking-wider">Recordista PR</p>
+                            <div class="mb-4">
+                                <p class="text-3xl font-extrabold text-white">342.185</p>
+                                <p class="text-xs text-gray-400">Votos (Recorde)</p>
+                            </div>
+                            <div class="w-full space-y-2 mb-4">
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-bullhorn text-blue-400 mr-1"></i> Autoridade Digital</div>
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-share-alt text-blue-400 mr-1"></i> Viralização</div>
+                            </div>
+                            <p class="text-xs text-gray-400 font-roboto leading-snug mt-auto border-t border-gray-700 pt-3 w-full">"Campanha 100% digital focada em combate à corrupção e autoridade."</p>
+                        </div>
+
+                        <div class="glass-card p-6 flex flex-col items-center text-center">
+                            <div class="accent-top bg-green-500"></div>
+                            <div class="profile-img-container border-green-500/30">
+                                <img alt="Alessandro Molon" class="profile-img" src="https://page.gensparksite.com/slides_images/fba9e03d49900242838242d083a08a14.webp" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/user.svg'; this.style.padding='15px'; this.style.filter='invert(1)'"/>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Alessandro Molon</h3>
+                            <p class="text-xs text-green-300 font-bold uppercase mb-4 tracking-wider">Crescimento 5x</p>
+                            <div class="mb-4">
+                                <p class="text-3xl font-extrabold text-white">227.914</p>
+                                <div class="flex items-center justify-center gap-1 mt-1"><span class="text-xs text-green-400 font-bold bg-green-900/30 px-1 rounded"><i class="fas fa-arrow-up"></i> 500%</span></div>
+                            </div>
+                            <div class="w-full space-y-2 mb-4">
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-users text-green-400 mr-1"></i> Ampliação de Base</div>
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-leaf text-green-400 mr-1"></i> Pauta Ambiental</div>
+                            </div>
+                            <p class="text-xs text-gray-400 font-roboto leading-snug mt-auto border-t border-gray-700 pt-3 w-full">"Transformou reconhecimento de nicho em votação de massa via tráfego."</p>
+                        </div>
+
+                        <div class="glass-card p-6 flex flex-col items-center text-center">
+                            <div class="accent-top bg-orange-500"></div>
+                            <div class="profile-img-container border-orange-500/30">
+                                <img alt="Léo Moraes" class="profile-img" src="https://page.gensparksite.com/slides_images/730967cbbc7a6742de0e8fc62a2a6b2d.webp" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/user.svg'; this.style.padding='15px'; this.style.filter='invert(1)'"/>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Léo Moraes</h3>
+                            <p class="text-xs text-orange-300 font-bold uppercase mb-4 tracking-wider">Virada Histórica</p>
+                            <div class="mb-4">
+                                <p class="text-3xl font-extrabold text-white">135.118</p>
+                                <p class="text-xs text-gray-400">Votos (2º Turno)</p>
+                            </div>
+                            <div class="w-full space-y-2 mb-4">
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-map-marked-alt text-orange-400 mr-1"></i> Geolocalização</div>
+                                <div class="bg-gray-800/50 rounded py-1 px-2 text-xs text-gray-300 border border-gray-700"><i class="fas fa-bolt text-orange-400 mr-1"></i> Resposta Rápida</div>
+                            </div>
+                            <p class="text-xs text-gray-400 font-roboto leading-snug mt-auto border-t border-gray-700 pt-3 w-full">"Maior virada de 2º turno com segmentação agressiva por bairro."</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-between items-center opacity-40 border-t border-gray-700 pt-4">
+                        <p class="text-xs text-gray-400 font-roboto">Fonte: TSE / Análise de Estratégia Digital Pública</p>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-gray-500"></i>
+                            <span class="text-xs font-bold text-gray-400">ANUNCIA AI ANALYTICS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+            <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-900 opacity-10 rounded-full blur-3xl transform translate-x-1/4 -translate-y-1/4 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-900 opacity-10 rounded-full blur-3xl transform -translate-x-1/4 translate-y-1/4 pointer-events-none"></div>
+
+                <div class="flex flex-1 z-10 p-10 gap-10">
+                    <div class="w-[40%] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md"><i class="fas fa-crosshairs mr-1"></i> Estratégia</span>
+                                <div class="h-px bg-gray-700 flex-1 opacity-50"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight mb-2"><span class="text-white">SEGMENTAÇÃO</span><br/><span class="text-blue-400">& GEOLOCALIZAÇÃO</span></h1>
+                            <p class="text-gray-400 font-roboto text-sm mb-8 leading-relaxed">
+                                Fale com o eleitor onde ele está. Utilize dados para entregar mensagens personalizadas por bairro, interesse e perfil demográfico.
+                            </p>
+                            
+                            <div class="space-y-4">
+                                <div class="glass-card-dark p-4 border-l-4 border-blue-500">
+                                    <h3 class="text-white font-bold text-sm mb-1 flex items-center gap-2"><i class="fas fa-filter text-blue-400"></i> Targeting Preciso</h3>
+                                    <p class="text-gray-400 text-xs font-roboto">Definição de público por idade, gênero, interesses políticos, comportamento online e conexão de dispositivo.</p>
+                                </div>
+                                <div class="glass-card-dark p-4 border-l-4 border-purple-500">
+                                    <h3 class="text-white font-bold text-sm mb-1 flex items-center gap-2"><i class="fas fa-map-marked-alt text-purple-400"></i> Geofencing & Hiperlocal</h3>
+                                    <p class="text-gray-400 text-xs font-roboto">Cercas virtuais em bairros específicos. Ex: Anúncios sobre saúde apenas para quem mora próximo a hospitais públicos.</p>
+                                </div>
+                                <div class="glass-card-dark p-4 border-l-4 border-red-500 bg-red-900/10">
+                                    <h3 class="text-white font-bold text-sm mb-1 flex items-center gap-2"><i class="fas fa-shield-alt text-red-400"></i> Compliance & LGPD</h3>
+                                    <p class="text-gray-400 text-xs font-roboto">Respeito total às políticas de anúncios políticos (Meta/Google) e Lei Geral de Proteção de Dados. Transparência é lei.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 opacity-60">
+                            <i class="fas fa-info-circle text-gray-400"></i>
+                            <p class="text-xs text-gray-500 font-roboto">A segmentação aumenta o ROI e reduz a rejeição da campanha.</p>
+                        </div>
+                    </div>
+
+                    <div class="w-[60%] glass-panel relative overflow-hidden flex flex-col p-8">
+                        <div class="absolute inset-0 map-grid opacity-20 pointer-events-none"></div>
+                        <div class="relative z-10 mb-8 text-center">
+                            <h2 class="text-xl font-bold text-white uppercase tracking-widest">Fluxo de Campanha Geolocalizada</h2>
+                            <p class="text-sm text-gray-400">Metodologia ANUNCIA AI</p>
+                        </div>
+                        <div class="flex-1 relative flex items-center justify-center">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
+                                <div class="radar-circle w-[400px] h-[400px] border-dashed"></div>
+                                <div class="radar-circle w-[300px] h-[300px]"></div>
+                                <div class="radar-circle w-[200px] h-[200px] border-dashed"></div>
+                                <div class="w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_20px_10px_rgba(59,130,246,0.5)]"></div>
+                                <div class="absolute w-[200px] h-[200px] bg-gradient-to-t from-blue-500/0 to-blue-500/20 top-1/2 left-1/2 -translate-x-full -translate-y-full origin-bottom-right transform rotate-45 rounded-tl-full"></div>
+                            </div>
+
+                            <div class="relative z-10 w-full max-w-2xl">
+                                <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-700 transform -translate-y-1/2 rounded z-0"></div>
+                                <div class="flex justify-between items-center relative z-10 w-full">
+                                    <div class="flex flex-col items-center group">
+                                        <div class="step-circle bg-gray-800 border-2 border-gray-600 group-hover:border-blue-500 group-hover:bg-blue-900 transition-colors duration-300 text-gray-300 group-hover:text-blue-400"><i class="fas fa-clipboard-list text-lg"></i></div>
+                                        <div class="mt-4 text-center bg-gray-900/80 px-3 py-1 rounded backdrop-blur-sm border border-gray-700"><p class="text-sm font-bold text-white">1. Planejar</p><p class="text-[10px] text-gray-400 mt-1">Mapear territórios</p></div>
+                                    </div>
+                                    <div class="bg-gray-800 rounded-full p-1 text-gray-500 text-xs"><i class="fas fa-chevron-right"></i></div>
+                                    <div class="flex flex-col items-center group">
+                                        <div class="step-circle bg-gray-800 border-2 border-gray-600 group-hover:border-purple-500 group-hover:bg-purple-900 transition-colors duration-300 text-gray-300 group-hover:text-purple-400"><i class="fas fa-users-cog text-lg"></i></div>
+                                        <div class="mt-4 text-center bg-gray-900/80 px-3 py-1 rounded backdrop-blur-sm border border-gray-700"><p class="text-sm font-bold text-white">2. Segmentar</p><p class="text-[10px] text-gray-400 mt-1">Definir públicos</p></div>
+                                    </div>
+                                    <div class="bg-gray-800 rounded-full p-1 text-gray-500 text-xs"><i class="fas fa-chevron-right"></i></div>
+                                    <div class="flex flex-col items-center group">
+                                        <div class="step-circle bg-gray-800 border-2 border-gray-600 group-hover:border-green-500 group-hover:bg-green-900 transition-colors duration-300 text-gray-300 group-hover:text-green-400"><i class="fas fa-paper-plane text-lg"></i></div>
+                                        <div class="mt-4 text-center bg-gray-900/80 px-3 py-1 rounded backdrop-blur-sm border border-gray-700"><p class="text-sm font-bold text-white">3. Executar</p><p class="text-[10px] text-gray-400 mt-1">Lançar campanhas</p></div>
+                                    </div>
+                                    <div class="bg-gray-800 rounded-full p-1 text-gray-500 text-xs"><i class="fas fa-chevron-right"></i></div>
+                                    <div class="flex flex-col items-center group">
+                                        <div class="step-circle bg-gray-800 border-2 border-gray-600 group-hover:border-orange-500 group-hover:bg-orange-900 transition-colors duration-300 text-gray-300 group-hover:text-orange-400"><i class="fas fa-chart-line text-lg"></i></div>
+                                        <div class="mt-4 text-center bg-gray-900/80 px-3 py-1 rounded backdrop-blur-sm border border-gray-700"><p class="text-sm font-bold text-white">4. Otimizar</p><p class="text-[10px] text-gray-400 mt-1">Ajuste de verba</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-10 right-10 bg-white p-3 rounded-lg shadow-xl border-l-4 border-blue-500 transform rotate-3 animate-pulse">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-map-marker-alt text-red-500 text-xl"></i>
+                                <div><p class="text-xs font-bold text-gray-800 uppercase">Zona Sul</p><p class="text-[10px] text-gray-500">Público Ativo</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide fade">
+            <div class="w-full h-full flex relative overflow-hidden bg-slate-900 text-white">
+                <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-[700px] h-[700px] bg-blue-900 opacity-10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/4 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-green-900 opacity-10 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/4 pointer-events-none"></div>
+
+                <div class="flex flex-1 z-10 p-10 gap-10">
+                    <div class="w-[45%] flex flex-col gap-6">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md"><i class="fas fa-coins mr-1"></i> Planejamento 2026</span>
+                                <div class="h-px bg-gray-700 flex-1 opacity-50"></div>
+                            </div>
+                            <h1 class="text-4xl font-extrabold leading-tight text-white mb-2">INVESTIMENTO <br/><span class="text-green-400">& PRAZOS</span></h1>
+                            <p class="text-gray-400 font-roboto text-sm leading-relaxed">
+                                A antecipação é o maior ativo financeiro de uma campanha. Prepare o caixa para um cenário de alta demanda e custos crescentes.
+                            </p>
+                        </div>
+                        <div class="glass-card-alert p-5 flex items-start gap-4 animate-pulse">
+                            <div class="bg-red-500/20 p-3 rounded-full text-red-400"><i class="fas fa-arrow-trend-up text-xl"></i></div>
+                            <div>
+                                <h3 class="text-white font-bold text-lg mb-1">Atenção: Inflação de Mídia</h3>
+                                <p class="text-gray-300 text-xs font-roboto">Estimativa de <strong>+12,5% nos custos</strong> (CPM/CPC) nas plataformas Meta em 2026 devido a novas políticas fiscais e alta concorrência.</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-white font-bold text-sm"><i class="fas fa-chart-bar text-green-400 mr-2"></i> Faixas Recomendadas (Mensal)</h3>
+                            </div>
+                            <div class="flex-1 relative w-full h-full min-h-[200px]">
+                                <canvas id="investmentChart"></canvas>
+                            </div>
+                            <div class="mt-4 flex gap-4 text-xs text-gray-500 justify-center">
+                                <div class="flex items-center gap-1"><div class="w-3 h-3 bg-blue-500 rounded-sm"></div> Pré-Campanha</div>
+                                <div class="flex items-center gap-1"><div class="w-3 h-3 bg-orange-500 rounded-sm"></div> Campanha Oficial</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[55%] flex flex-col">
+                        <div class="mb-6 pl-8">
+                            <h2 class="text-2xl font-bold text-white mb-1">Cronograma de Execução</h2>
+                            <p class="text-gray-400 text-xs font-roboto">Fases críticas para construção de autoridade digital.</p>
+                        </div>
+                        <div class="timeline-container flex-1 overflow-y-auto pr-2">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-item group">
+                                <div class="timeline-dot bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
+                                <div class="glass-panel p-5 border-l-4 border-blue-500 transition-transform transform group-hover:-translate-y-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-blue-300 font-bold text-lg">Preparação & Compliance</h3>
+                                        <span class="bg-blue-900/50 text-blue-200 text-[10px] font-bold px-2 py-1 rounded border border-blue-500/30">4-8 Semanas</span>
+                                    </div>
+                                    <p class="text-gray-400 text-xs font-roboto mb-3">Configuração de BM (Business Manager), verificação de identidade, disclaimer político e setup de pixel.</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-check-circle text-blue-400 mr-1"></i> Auditoria</span>
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-palette text-blue-400 mr-1"></i> Identidade Visual</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item group">
+                                <div class="timeline-dot bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></div>
+                                <div class="glass-panel p-5 border-l-4 border-green-500 transition-transform transform group-hover:-translate-y-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-green-300 font-bold text-lg">Pré-Campanha (Construção)</h3>
+                                        <span class="bg-green-900/50 text-green-200 text-[10px] font-bold px-2 py-1 rounded border border-green-500/30">Contínuo (Meses 1-6)</span>
+                                    </div>
+                                    <p class="text-gray-400 text-xs font-roboto mb-3">Distribuição de conteúdo, testes de narrativa, segmentação de público e captação de leads (WhatsApp).</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-users text-green-400 mr-1"></i> Base de Dados</span>
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-vial text-green-400 mr-1"></i> Testes A/B</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item group">
+                                <div class="timeline-dot bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.6)]"></div>
+                                <div class="glass-panel p-5 border-l-4 border-orange-500 transition-transform transform group-hover:-translate-y-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-orange-300 font-bold text-lg">Campanha Oficial</h3>
+                                        <span class="bg-orange-900/50 text-orange-200 text-[10px] font-bold px-2 py-1 rounded border border-orange-500/30">45 Dias (Intensivo)</span>
+                                    </div>
+                                    <p class="text-gray-400 text-xs font-roboto mb-3">Mobilização total, pedido de voto, geofencing agressivo e remarketing para indecisos.</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-bullhorn text-orange-400 mr-1"></i> Alcance Máximo</span>
+                                        <span class="text-[10px] bg-gray-700/50 px-2 py-1 rounded text-gray-300"><i class="fas fa-sync-alt text-orange-400 mr-1"></i> Otimização Diária</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item group">
+                                <div class="timeline-dot bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.6)]"></div>
+                                <div class="glass-panel p-3 border-l-4 border-purple-500 flex items-center justify-between opacity-80">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-purple-500/20 p-2 rounded-lg"><i class="fas fa-sync fa-spin text-purple-400"></i></div>
+                                        <div>
+                                            <h3 class="text-purple-300 font-bold text-sm">Ciclos de Otimização</h3>
+                                            <p class="text-gray-400 text-[10px]">Revisão de ROI a cada 15 dias.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 right-12 flex items-center gap-2 opacity-50">
+                    <i class="fas fa-layer-group text-blue-400"></i>
+                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">ANUNCIA AI • Estratégia Financeira</p>
+                </div>
+            </div>
+        </div>
+
+    </div> <script>
+        // --- LÓGICA DE SLIDES ---
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        document.addEventListener('keydown', function(event) {
+            if(event.key === "ArrowRight") { changeSlide(1); }
+            if(event.key === "ArrowLeft") { changeSlide(-1); }
+        });
+
+        function changeSlide(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+            }
+            slides[slideIndex-1].classList.add("active");
+        }
+
+        // --- CHART DEFAULTS ---
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = '#334155';
+        Chart.defaults.font.family = "'Roboto', sans-serif";
+
+        // --- SLIDE 2 GRAPHS ---
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Vídeo Curto (Reels)', 'Carrossel', 'Vídeo Longo', 'Imagem Única', 'Link Externo'],
+                datasets: [{
+                    label: 'Taxa de Engajamento (%)',
+                    data: [4.8, 3.2, 2.1, 1.5, 0.9],
+                    backgroundColor: ['#f97316', '#3b82f6', '#64748b', '#64748b', '#64748b'],
+                    borderRadius: 6,
+                    barThickness: 30
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: true, color: '#1e293b' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+
+        const ctxLine = document.getElementById('lineChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'],
+                datasets: [{
+                    label: 'Custo Médio (CPM)',
+                    data: [12.5, 12.8, 13.2, 14.0, 15.5, 18.2, 22.0, 28.5, 35.0, 42.0],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#f97316',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#1e293b' },
+                        title: { display: true, text: 'R$ CPM' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- SLIDE 4 GRAPHS ---
+        const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'],
+                datasets: [
+                    {
+                        label: 'Base de Seguidores (k)',
+                        data: [12, 18, 28, 45, 65, 90, 120, 160, 210, 280],
+                        borderColor: '#4ade80',
+                        backgroundColor: 'rgba(74, 222, 128, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Intenção de Voto (%)',
+                        data: [1.2, 1.5, 2.1, 3.5, 5.2, 7.8, 10.5, 14.2, 18.5, 24.0],
+                        borderColor: '#f97316',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#cbd5e1', usePointStyle: true, boxWidth: 8 }
+                    },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    x: { grid: { display: false, color: '#1e293b' } },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: { color: '#1e293b' },
+                        title: { display: true, text: 'Seguidores (k)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { display: false },
+                        title: { display: true, text: '% Votos' }
+                    }
+                }
+            }
+        });
+
+        const ctxPie = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: ['Instagram (Reels)', 'WhatsApp', 'TikTok', 'Facebook', 'YouTube'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f97316', '#64748b'],
+                    borderColor: '#1e293b',
+                    borderWidth: 2,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#cbd5e1', font: { size: 12 }, boxWidth: 12 }
+                    }
+                }
+            }
+        });
+
+        // --- SLIDE 7 GRAPH (NOVO) ---
+        const ctxInv = document.getElementById('investmentChart').getContext('2d');
+        new Chart(ctxInv, {
+            type: 'bar',
+            data: {
+                labels: ['Pré-Campanha', 'Campanha Oficial'],
+                datasets: [
+                    {
+                        label: 'Investimento Mínimo (R$)',
+                        data: [5000, 20000],
+                        backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                        borderColor: '#3b82f6',
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barPercentage: 0.6
+                    },
+                    {
+                        label: 'Investimento Ideal (R$)',
+                        data: [15000, 50000],
+                        backgroundColor: 'rgba(249, 115, 22, 0.5)',
+                        borderColor: '#f97316',
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barPercentage: 0.6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, font: { size: 10 } }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#1e293b' },
+                        ticks: {
+                            callback: function(value) { return 'R$ ' + value / 1000 + 'k'; }
+                        }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
